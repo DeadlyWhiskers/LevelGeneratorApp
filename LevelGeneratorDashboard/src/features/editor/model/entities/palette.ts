@@ -17,7 +17,7 @@ export default class Palette {
     private buttonScale: number = 1
     private buttonSize: Size = { width: 0, height: 0 }
 
-    private paletteBlocks: Array<string> = ['Wall', 'Door', 'Floor', 'Collectable', 'Enemy', 'Hero', 'Start', 'Finish']
+    private paletteBlocks: Array<string> = ['Wall', 'Door', 'LockedDoor', 'Key',  'Floor', 'Collectable', 'Enemy', 'Hero', 'Start', 'Finish']
     private paletteButtons: Array<paletteButton> = []
     private selectedBlockButton: paletteButton | null = null
 

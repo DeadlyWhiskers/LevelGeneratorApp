@@ -2,18 +2,45 @@ import { useEffect, useState } from 'react';
 import { usePixiEditor } from '../hooks/usePixiEditor';
 import { GenericButton } from '@/shared/ui/button';
 import fullScreenIcon from '@/shared/assets/icons/fullscreen.svg'
+import type {Tilemap} from '../model/types/Tilemap.ts';
+
+export type EditorApi = {
+    setTilemap: (tilemap: Tilemap) => void;
+    getTilemap: () => Tilemap | null;
+};
 
 type EditorProps = {
     className?: string;
-}
+    tilemap: Tilemap | null;
+    onReady?: (api: EditorApi) => void;
+};
 
-const Editor = ({ className }: EditorProps) => {
+const Editor = ({ className, tilemap, onReady }: EditorProps) => {
 
     const [isFullscreen, setIsFullscreen] = useState(false);
     const toggleFullscreen = () => {
         setIsFullscreen(!isFullscreen)
     }
-    const { containerRef } = usePixiEditor();
+    const {
+        containerRef,
+        setTilemap,
+        getTilemap
+    } = usePixiEditor();
+
+    // Передаём API редактора родительскому компоненту
+    useEffect(() => {
+        onReady?.({
+            setTilemap,
+            getTilemap
+        });
+    }, [onReady, setTilemap, getTilemap]);
+
+    // Загружаем карту, полученную от родителя
+    useEffect(() => {
+        if (tilemap) {
+            setTilemap(tilemap);
+        }
+    }, [tilemap, setTilemap]);
 
     // Убираем скролл при фуллскрине и добавляем хоткей для закрытия
     useEffect(() => {

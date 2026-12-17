@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import * as PIXI from 'pixi.js';
 import Editor from '../model/editor';
+import type { Tilemap } from '../model/types/Tilemap';
 // import picture from '@/shared/assets/images/editor-placeholder.png'
 
 export const usePixiEditor = () => {
@@ -11,6 +12,18 @@ export const usePixiEditor = () => {
 
     // Этот реф возможно будет глобальным для загрузки внутрь уровня и взаимодействия с ui
     const editorRef = useRef<Editor>(null)
+
+    const pendingTilemapRef = useRef<string[][] | null>(null);
+
+    const setTilemap = useCallback((tilemap: Tilemap) => {
+        pendingTilemapRef.current = tilemap;
+
+        editorRef.current?.setTilemap(tilemap);
+    }, []);
+
+    const getTilemap = useCallback((): Tilemap | null => {
+        return editorRef.current?.getTilemap() ?? null;
+    }, []);
 
     useEffect(() => {
 
@@ -57,6 +70,11 @@ export const usePixiEditor = () => {
                 editorRef.current = new Editor(app, current)
                 editorRef.current.resizeObserver.observe(current)
                 console.log('Создал редактор')
+
+                // Если карта пришла до инициализации PixiJS
+                if (pendingTilemapRef.current) {
+                    editorRef.current.setTilemap(pendingTilemapRef.current);
+                }
             }
             catch (e) {
                 console.log('Ошибка создания редактора', e)
@@ -99,5 +117,5 @@ export const usePixiEditor = () => {
         }
     }, [])
 
-    return { containerRef, pixiApp: appRef }
+    return { containerRef, pixiApp: appRef , getTilemap, setTilemap}
 }

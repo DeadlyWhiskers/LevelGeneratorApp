@@ -4,6 +4,7 @@ import type { field } from "../types/field";
 import type TilesetManager from "../lib/TilesetManager";
 import type Editor from "../editor";
 import type { mapTile } from "../types/mapTile";
+import type { Tilemap } from "../types/Tilemap";
 
 export default class World {
     // Флаги
@@ -289,5 +290,39 @@ export default class World {
 
             console.log(`Placed block at (${row}, ${col}) [${activeBrush}]`);
         }
+    }
+
+    public async setTilemap(editorApp: Application, tileMap: Tilemap) {
+        if (!this.tilesetManager) {
+            console.warn('TilesetManager is not initialized');
+            return;
+        }
+    
+        if (!tileMap.length || !tileMap[0]?.length) {
+            throw new Error('Tilemap cannot be empty');
+        }
+    
+        const width = tileMap[0].length;
+    
+        if (!tileMap.every(row => row.length === width)) {
+            throw new Error('Tilemap must be rectangular');
+        }
+    
+        // Сбрасываем флаги уникальных блоков
+        this.hasHero = false;
+        this.hasFinish = false;
+    
+        // Проверяем наличие стартового и финишного блоков
+        for (const row of tileMap) {
+            for (const tile of row) {
+                if (tile === this.heroTileName) this.hasHero = true;
+                if (tile === this.finishTileName) this.hasFinish = true;
+            }
+        }
+    
+        // Используем существующую загрузку
+        await this.load(editorApp, tileMap);
+    
+        this.render(editorApp);
     }
 }
