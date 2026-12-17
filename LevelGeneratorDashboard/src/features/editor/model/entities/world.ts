@@ -4,7 +4,7 @@ import type { field } from "../types/field";
 import type TilesetManager from "../lib/TilesetManager";
 import type Editor from "../editor";
 import type { mapTile } from "../types/mapTile";
-import type { Tilemap } from "../types/Tilemap";
+import type { Level } from "../../../../entities/level/model/types";
 
 export default class World {
     // Флаги
@@ -292,7 +292,7 @@ export default class World {
         }
     }
 
-    public async setTilemap(editorApp: Application, tileMap: Tilemap) {
+    public async setTilemap(editorApp: Application, tileMap: Level) {
         if (!this.tilesetManager) {
             console.warn('TilesetManager is not initialized');
             return;

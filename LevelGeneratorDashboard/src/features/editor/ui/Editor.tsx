@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { usePixiEditor } from '../hooks/usePixiEditor';
 import { GenericButton } from '@/shared/ui/button';
 import fullScreenIcon from '@/shared/assets/icons/fullscreen.svg'
-import type {Tilemap} from '../model/types/Tilemap.ts';
+import type {Level} from '../../../entities/level/model/types.ts';
 
 export type EditorApi = {
-    setTilemap: (tilemap: Tilemap) => void;
-    getTilemap: () => Tilemap | null;
+    setTilemap: (tilemap: Level) => void;
+    getTilemap: () => Level | null;
 };
 
 type EditorProps = {
     className?: string;
-    tilemap: Tilemap | null;
+    tilemap: Level | null;
     onReady?: (api: EditorApi) => void;
 };
 

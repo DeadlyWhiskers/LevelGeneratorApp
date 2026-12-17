@@ -1,7 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 import * as PIXI from 'pixi.js';
 import Editor from '../model/editor';
-import type { Tilemap } from '../model/types/Tilemap';
+import type { Level } from '../../../entities/level/model/types';
 // import picture from '@/shared/assets/images/editor-placeholder.png'
 
 export const usePixiEditor = () => {
@@ -15,13 +15,13 @@ export const usePixiEditor = () => {
 
     const pendingTilemapRef = useRef<string[][] | null>(null);
 
-    const setTilemap = useCallback((tilemap: Tilemap) => {
+    const setTilemap = useCallback((tilemap: Level) => {
         pendingTilemapRef.current = tilemap;
 
         editorRef.current?.setTilemap(tilemap);
     }, []);
 
-    const getTilemap = useCallback((): Tilemap | null => {
+    const getTilemap = useCallback((): Level | null => {
         return editorRef.current?.getTilemap() ?? null;
     }, []);
 
